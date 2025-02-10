@@ -5,6 +5,7 @@ import 'package:notesapp/cubits/add_note_cubit/add_note_state.dart';
 import 'package:notesapp/models/note_model.dart';
 
 class NotesCubit extends Cubit<AddNotesState> {
+  bool isLoading = false;
   NotesCubit() : super(AddNoteInitial());
   AddNote(NoteModel note) async {
     try {
