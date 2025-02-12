@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:notesapp/cubits/add_note_cubit/add_note_cubit.dart';
+import 'package:notesapp/models/note_model.dart';
 import 'package:notesapp/widgets/custom_button.dart';
 import 'package:notesapp/widgets/custom_text_field.dart';
 
 class AddNoteForm extends StatefulWidget {
-  const AddNoteForm({
-    super.key,
-  });
+  const AddNoteForm({super.key});
 
   @override
   State<AddNoteForm> createState() => _AddNoteFormState();
@@ -15,6 +16,7 @@ class _AddNoteFormState extends State<AddNoteForm> {
   final GlobalKey<FormState> formKey = GlobalKey();
   AutovalidateMode autovalidateMode = AutovalidateMode.disabled;
   String? title, suptitle;
+
   @override
   Widget build(BuildContext context) {
     return Form(
@@ -27,7 +29,7 @@ class _AddNoteFormState extends State<AddNoteForm> {
             onSaved: (value) {
               title = value;
             },
-            hintName: "title",
+            hintName: "Title",
           ),
           const SizedBox(height: 10),
           CustomTextField(
@@ -42,11 +44,18 @@ class _AddNoteFormState extends State<AddNoteForm> {
             onTap: () {
               if (formKey.currentState!.validate()) {
                 formKey.currentState!.save();
-              } else {
+
+                var noteModel = NoteModel(
+                  title: title!,
+                  supTitle: suptitle!, // Make sure this matches NoteModel
+                  color: Colors.blue.value,
+                  date: DateTime.now().toString(),
+                );
+
+                BlocProvider.of<AddNoteCubit>(context)
+                    .AddNote(noteModel); // Fixed method name
                 autovalidateMode = AutovalidateMode.always;
-                setState(() {
-                  
-                });
+                setState(() {});
               }
             },
           ),

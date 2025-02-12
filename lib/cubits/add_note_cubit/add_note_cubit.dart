@@ -4,16 +4,17 @@ import 'package:notesapp/contstants.dart';
 import 'package:notesapp/cubits/add_note_cubit/add_note_state.dart';
 import 'package:notesapp/models/note_model.dart';
 
-class NotesCubit extends Cubit<AddNotesState> {
+class AddNoteCubit extends Cubit<AddNotesState> {
   bool isLoading = false;
-  NotesCubit() : super(AddNoteInitial());
+  AddNoteCubit() : super(AddNoteInitial());
   AddNote(NoteModel note) async {
     try {
-      var notesBox = Hive.box(kNotesBox);
       emit(AddNotesLoading());
+      var notesBox = Hive.box<NoteModel>(kNotesBox);
       await notesBox.add(note);
+      emit(AddNoteSuccess());
     } catch (e) {
-      AddNotesFailure(e.toString());
+      emit(AddNotesFailure(e.toString()));
     }
   }
 }
