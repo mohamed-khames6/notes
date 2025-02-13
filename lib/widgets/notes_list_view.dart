@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:notesapp/cubits/cubit/notes_cubit.dart';
-import 'package:notesapp/widgets/note_item.dart'; // Import the NoteItem widget
+import 'package:notesapp/models/note_model.dart';
+import 'package:notesapp/widgets/note_item.dart';
 
 class NotesListView extends StatelessWidget {
   const NotesListView({super.key});
@@ -11,11 +12,12 @@ class NotesListView extends StatelessWidget {
     return BlocBuilder<NotesCubit, NotesState>(
       builder: (context, state) {
         if (state is NotesSuccess) {
+          List<NoteModel> notes = BlocProvider.of<NotesCubit>(context).notes!;
           return ListView.builder(
-            itemCount: state.notes.length,
+            itemCount: notes.length,
             itemBuilder: (context, index) {
               final note = state.notes[index];
-              return NoteItem(note: note); // Pass the note to NoteItem
+              return NoteItem(note: note);
             },
           );
         } else if (state is NotesLoading) {

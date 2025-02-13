@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:notesapp/cubits/cubit/notes_cubit.dart';
 import 'package:notesapp/models/note_model.dart';
 import 'package:notesapp/views/edit_note_view.dart';
 
@@ -11,8 +13,8 @@ class NoteItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final formattedDate = note.date != null
-    ? DateFormat('MMMM d, y').format(note.date!)
-    : 'No date';
+        ? DateFormat('MMMM d, y').format(note.date!)
+        : 'No date';
     return GestureDetector(
       onTap: () {
         Navigator.push(context, MaterialPageRoute(
@@ -40,10 +42,13 @@ class NoteItem extends StatelessWidget {
                   children: [
                     Text(
                       note.title,
-                      style: const TextStyle(fontSize: 30, color: Colors.black),
+                      style: const TextStyle(fontSize: 24, color: Colors.black),
                     ),
                     IconButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        note.delete();
+                        BlocProvider.of<NotesCubit>(context).FetchAllNotes();
+                      },
                       icon: const Icon(Icons.delete),
                       iconSize: 28,
                       color: Colors.black,

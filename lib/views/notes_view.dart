@@ -11,34 +11,31 @@ class NotesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => NotesCubit()..FetchAllNotes(),
-      child: Scaffold(
-        appBar: AppBar(
-          title: CustomAppBar(
-            pageTitle: 'Notes',
-            iconText: 'Search',
-            icon: Icons.search,
-          ),
+    return Scaffold(
+      appBar: AppBar(
+        title: CustomAppBar(
+          pageTitle: 'Notes',
+          iconText: 'Search',
+          icon: Icons.search,
         ),
-        body: const NotesListView(),
-        floatingActionButton: FloatingActionButton(
-          onPressed: () {
-            showModalBottomSheet(
-                isScrollControlled: true,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                context: context,
-                builder: (context) {
-                  return const AddingNoteWithBottomSheet();
-                });
-          },
-          child: const Icon(Icons.add),
-          backgroundColor: kPrimaryColor,
-          foregroundColor: Colors.black,
-          shape: const CircleBorder(),
-        ),
+      ),
+      body: const NotesListView(),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          showModalBottomSheet(
+              isScrollControlled: true,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(24),
+              ),
+              context: context,
+              builder: (context) {
+                return const AddingNoteWithBottomSheet();
+              });
+        },
+        child: const Icon(Icons.add),
+        backgroundColor: kPrimaryColor,
+        foregroundColor: Colors.black,
+        shape: const CircleBorder(),
       ),
     );
   }

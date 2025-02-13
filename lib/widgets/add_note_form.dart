@@ -48,7 +48,6 @@ class _AddNoteFormState extends State<AddNoteForm> {
                 onTap: () {
                   if (formKey.currentState!.validate()) {
                     formKey.currentState!.save();
-
                     var noteModel = NoteModel(
                       title: title!,
                       supTitle: suptitle!,
@@ -57,8 +56,11 @@ class _AddNoteFormState extends State<AddNoteForm> {
                     );
 
                     BlocProvider.of<AddNoteCubit>(context).AddNote(noteModel);
+                  } else {
                     autovalidateMode = AutovalidateMode.always;
-                    setState(() {});
+                    setState(() {
+                     
+                    });
                   }
                 },
               );
