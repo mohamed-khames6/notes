@@ -11,7 +11,7 @@ class NoteModel extends HiveObject{
   @HiveField(2)
   final int color;
   @HiveField(3)
-  final String date;
+  final DateTime date;
   NoteModel(
       {required this.title,
       required this.supTitle,

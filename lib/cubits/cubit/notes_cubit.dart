@@ -8,13 +8,10 @@ part 'notes_state.dart';
 
 class NotesCubit extends Cubit<NotesState> {
   NotesCubit() : super(NotesInitial());
-  FetchAllNotes() async {
-    try {
+  void FetchAllNotes() {
+    
       var notesBox = Hive.box<NoteModel>(kNotesBox);
-      List<NoteModel> notes = notesBox.values as List<NoteModel>;
+      List<NoteModel> notes = notesBox.values.toList();
       emit(NotesSuccess(notes));
-    } catch (e) {
-      emit(NotesFailure(e.toString()));
-    }
   }
 }

@@ -12,7 +12,7 @@ class NotesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => NotesCubit(),
+      create: (context) => NotesCubit()..FetchAllNotes(),
       child: Scaffold(
         appBar: AppBar(
           title: CustomAppBar(

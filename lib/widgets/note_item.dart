@@ -1,19 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:notesapp/models/note_model.dart';
 import 'package:notesapp/views/edit_note_view.dart';
 
 class NoteItem extends StatelessWidget {
-  const NoteItem({super.key});
+  final NoteModel note;
+
+  const NoteItem({super.key, required this.note});
 
   @override
   Widget build(BuildContext context) {
+    final formattedDate = note.date != null
+    ? DateFormat('MMMM d, y').format(note.date!)
+    : 'No date';
     return GestureDetector(
       onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) {
+        Navigator.push(context, MaterialPageRoute(
+          builder: (context) {
             return const EditNoteView();
-          }),
-        );
+          },
+        ));
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
@@ -32,9 +38,9 @@ class NoteItem extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      'Flutter tips',
-                      style: TextStyle(fontSize: 30, color: Colors.black),
+                    Text(
+                      note.title,
+                      style: const TextStyle(fontSize: 30, color: Colors.black),
                     ),
                     IconButton(
                       onPressed: () {},
@@ -45,18 +51,21 @@ class NoteItem extends StatelessWidget {
                   ],
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.only(top: 8, bottom: 8),
-                child: Text(
-                  'Build your career with mohamed',
-                  style: TextStyle(
-                      fontSize: 18, color: Colors.black.withAlpha(160)),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    note.supTitle,
+                    style: TextStyle(
+                        fontSize: 18, color: Colors.black.withAlpha(160)),
+                  ),
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.only(right: 12),
                 child: Text(
-                  'December 22,2024',
+                  formattedDate,
                   style: TextStyle(color: Colors.black.withAlpha(160)),
                 ),
               ),

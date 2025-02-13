@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:notesapp/cubits/add_note_cubit/add_note_cubit.dart';
 import 'package:notesapp/cubits/add_note_cubit/add_note_state.dart';
+import 'package:notesapp/cubits/cubit/notes_cubit.dart';
 import 'package:notesapp/widgets/add_note_form.dart';
 
 class AddingNoteWithBottomSheet extends StatelessWidget {
@@ -11,26 +12,26 @@ class AddingNoteWithBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => AddNoteCubit(),
-      child: Container(
-        child: BlocConsumer<AddNoteCubit, AddNotesState>(
-          listener: (context, state) {
-            if (state is AddNotesFailure) {
-              print("failed : ${state.errMessage}");
-            }
-            if (state is AddNoteSuccess) {
-              Navigator.pop(context);
-            }
-          },
-          builder: (context, state) {
-            return AbsorbPointer(
-                absorbing: state is AddNotesLoading ? true : false,
-                child:  Padding(
-                  padding: EdgeInsets.only(
-                      bottom:MediaQuery.of(context).viewInsets.bottom),
-                  child: const SingleChildScrollView(child: AddNoteForm()),
-                ));
-          },
-        ),
+      child: BlocConsumer<AddNoteCubit, AddNotesState>(
+        listener: (context, state) {
+          if (state is AddNotesFailure) {
+            print("failed : ${state.errMessage}");
+          }
+          if (state is AddNoteSuccess) {
+            BlocProvider.of<NotesCubit>(context).FetchAllNotes();
+            Navigator.pop(context);
+          }
+        },
+        builder: (context, state) {
+          return AbsorbPointer(
+            absorbing: state is AddNotesLoading,
+            child: Padding(
+              padding: EdgeInsets.only(
+                  bottom: MediaQuery.of(context).viewInsets.bottom),
+              child: const SingleChildScrollView(child: AddNoteForm()),
+            ),
+          );
+        },
       ),
     );
   }

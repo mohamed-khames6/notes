@@ -51,13 +51,12 @@ class _AddNoteFormState extends State<AddNoteForm> {
 
                     var noteModel = NoteModel(
                       title: title!,
-                      supTitle: suptitle!, // Make sure this matches NoteModel
+                      supTitle: suptitle!,
                       color: Colors.blue.value,
-                      date: DateTime.now().toString(),
+                      date: DateTime.now(),
                     );
 
-                    BlocProvider.of<AddNoteCubit>(context)
-                        .AddNote(noteModel); // Fixed method name
+                    BlocProvider.of<AddNoteCubit>(context).AddNote(noteModel);
                     autovalidateMode = AutovalidateMode.always;
                     setState(() {});
                   }
