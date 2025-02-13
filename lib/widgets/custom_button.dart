@@ -10,14 +10,14 @@ class CustomButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 16),
+        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
             color: kPrimaryColor, borderRadius: BorderRadius.circular(8)),
         width: MediaQuery.of(context).size.width,
         height: 50,
         child: Center(
             child: isloading
-                ? const CircularProgressIndicator()
+                ? const CircularProgressIndicator(color: Colors.black,)
                 : const Text(
                     'Save',
                     style: TextStyle(fontSize: 20, color: Colors.black),

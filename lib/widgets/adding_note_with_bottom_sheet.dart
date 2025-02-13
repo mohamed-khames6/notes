@@ -12,7 +12,6 @@ class AddingNoteWithBottomSheet extends StatelessWidget {
     return BlocProvider(
       create: (context) => AddNoteCubit(),
       child: Container(
-        height: 600,
         child: BlocConsumer<AddNoteCubit, AddNotesState>(
           listener: (context, state) {
             if (state is AddNotesFailure) {
@@ -25,7 +24,11 @@ class AddingNoteWithBottomSheet extends StatelessWidget {
           builder: (context, state) {
             return AbsorbPointer(
                 absorbing: state is AddNotesLoading ? true : false,
-                child: const SingleChildScrollView(child: AddNoteForm()));
+                child:  Padding(
+                  padding: EdgeInsets.only(
+                      bottom:MediaQuery.of(context).viewInsets.bottom),
+                  child: const SingleChildScrollView(child: AddNoteForm()),
+                ));
           },
         ),
       ),
