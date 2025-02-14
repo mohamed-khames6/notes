@@ -12,7 +12,7 @@ void main() async {
   await Hive.initFlutter();
   Bloc.observer = SimpleBlocObserver();
   Hive.registerAdapter(NoteModelAdapter());
-  await Hive.deleteBoxFromDisk(kNotesBox);
+  // await Hive.deleteBoxFromDisk(kNotesBox);
 
   await Hive.openBox<NoteModel>(kNotesBox);
   runApp(const NotesApp());

@@ -6,10 +6,12 @@ class CustomAppBar extends StatelessWidget {
     required this.pageTitle,
     required this.iconText,
     required this.icon,
+    this.onPressed,
   });
   final String pageTitle;
   final String iconText;
   final IconData icon;
+  final void Function()? onPressed;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -24,10 +26,10 @@ class CustomAppBar extends StatelessWidget {
               ),
             ),
             ElevatedButton.icon(
-              onPressed: () {},
+              onPressed: onPressed,
               label: Text(
                 iconText,
-                style: TextStyle(
+                style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                     color: Colors.white),

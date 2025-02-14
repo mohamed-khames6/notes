@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:notesapp/contstants.dart';
-import 'package:notesapp/cubits/cubit/notes_cubit.dart';
 import 'package:notesapp/widgets/adding_note_with_bottom_sheet.dart';
 import 'package:notesapp/widgets/custom_appbar.dart';
 import 'package:notesapp/widgets/notes_list_view.dart';

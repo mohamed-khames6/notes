@@ -13,13 +13,13 @@ class NoteItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final formattedDate = note.date != null
-        ? DateFormat('MMMM d, y').format(note.date!)
+        ? DateFormat('MMMM d, y').format(note.date)
         : 'No date';
     return GestureDetector(
       onTap: () {
         Navigator.push(context, MaterialPageRoute(
           builder: (context) {
-            return const EditNoteView();
+            return  EditNoteView(note: note,);
           },
         ));
       },
