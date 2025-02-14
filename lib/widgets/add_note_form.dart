@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:notesapp/cubits/add_note_cubit/add_note_cubit.dart';
 import 'package:notesapp/cubits/add_note_cubit/add_note_state.dart';
 import 'package:notesapp/models/note_model.dart';
+import 'package:notesapp/widgets/colors_listview.dart';
 import 'package:notesapp/widgets/custom_button.dart';
 import 'package:notesapp/widgets/custom_text_field.dart';
 
@@ -40,7 +41,8 @@ class _AddNoteFormState extends State<AddNoteForm> {
             hintName: "Content",
             maxLines: 8,
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 8,),
+          const ColorsListview(),
           BlocBuilder<AddNoteCubit, AddNotesState>(
             builder: (context, state) {
               return CustomButton(
@@ -58,9 +60,7 @@ class _AddNoteFormState extends State<AddNoteForm> {
                     BlocProvider.of<AddNoteCubit>(context).AddNote(noteModel);
                   } else {
                     autovalidateMode = AutovalidateMode.always;
-                    setState(() {
-                     
-                    });
+                    setState(() {});
                   }
                 },
               );
