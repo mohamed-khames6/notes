@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:notesapp/cubits/add_note_cubit/add_note_cubit.dart';
 
 class ColorItem extends StatelessWidget {
   final Color color;
@@ -16,8 +18,7 @@ class ColorItem extends StatelessWidget {
       radius: isSelected ? 35 : 30, // Increase size if selected
       backgroundColor: color,
       child: isSelected
-          ? const Icon(Icons.check,
-              color: Colors.white) // Add a checkmark if selected
+          ? const Icon(Icons.check, color: Colors.white) // Add a checkmark if selected
           : null,
     );
   }
@@ -35,8 +36,8 @@ class _ColorsListviewState extends State<ColorsListview> {
 
   @override
   Widget build(BuildContext context) {
-    final List<Color> colors = List.generate(
-        20, (index) => Colors.primaries[index % Colors.primaries.length]);
+    final List<Color> colors =
+        List.generate(20, (index) => Colors.primaries[index % Colors.primaries.length]);
 
     return SizedBox(
       height: 2 * 35, // Adjust height to accommodate larger selected item
@@ -47,8 +48,9 @@ class _ColorsListviewState extends State<ColorsListview> {
           return GestureDetector(
             onTap: () {
               setState(() {
-                selectedIndex = index;
+                selectedIndex = index; // Update the selected index
               });
+              BlocProvider.of<AddNoteCubit>(context).updateColor(colors[index]);
             },
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4),

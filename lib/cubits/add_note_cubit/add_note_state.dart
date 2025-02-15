@@ -14,3 +14,7 @@ class AddNotesFailure extends AddNotesState {
   final String errMessage;
   AddNotesFailure(this.errMessage);
 }
+class ColorUpdated extends AddNotesState {
+  final Color newColor;
+  ColorUpdated(this.newColor);
+}

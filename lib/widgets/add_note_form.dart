@@ -41,8 +41,13 @@ class _AddNoteFormState extends State<AddNoteForm> {
             hintName: "Content",
             maxLines: 8,
           ),
-          const SizedBox(height: 8,),
-          const ColorsListview(),
+          const SizedBox(
+            height: 8,
+          ),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 8),
+            child: ColorsListview(),
+          ),
           BlocBuilder<AddNoteCubit, AddNotesState>(
             builder: (context, state) {
               return CustomButton(
@@ -53,11 +58,12 @@ class _AddNoteFormState extends State<AddNoteForm> {
                     var noteModel = NoteModel(
                       title: title!,
                       supTitle: suptitle!,
-                      color: Colors.blue.value,
+                      color:
+                          BlocProvider.of<AddNoteCubit>(context).color.value,
                       date: DateTime.now(),
                     );
 
-                    BlocProvider.of<AddNoteCubit>(context).AddNote(noteModel);
+                    BlocProvider.of<AddNoteCubit>(context).addNote(noteModel);
                   } else {
                     autovalidateMode = AutovalidateMode.always;
                     setState(() {});

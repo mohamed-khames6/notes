@@ -15,21 +15,35 @@ class NoteItem extends StatelessWidget {
     final formattedDate = note.date != null
         ? DateFormat('MMMM d, y').format(note.date)
         : 'No date';
+
+    // Convert the color value from NoteModel to a Color object
+    final backgroundColor = Color(note.color);
+
     return GestureDetector(
       onTap: () {
-        Navigator.push(context, MaterialPageRoute(
-          builder: (context) {
-            return  EditNoteView(note: note,);
-          },
-        ));
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) {
+              return EditNoteView(note: note);
+            },
+          ),
+        );
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: const Color(0xffFFCC80),
+            color: backgroundColor, // Set the background color
             borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                blurRadius: 8,
+                offset: const Offset(0, 4),
+              ),
+            ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
